@@ -4,3 +4,4 @@
 .DS_Store
 .env.local
 npm-debug.log*
+perfulandia-backend/target/

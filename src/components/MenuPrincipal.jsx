@@ -15,6 +15,7 @@ export function MenuPrincipal() {
             <Nav.Link as={NavLink} to="/" end>Inicio</Nav.Link>
             <Nav.Link as={NavLink} to="/productos">Productos</Nav.Link>
             <Nav.Link as={NavLink} to="/contacto">Contáctanos</Nav.Link>
+            <Nav.Link as={NavLink} to="/admin/perfumes">Admin</Nav.Link>
           </Nav>
           <Nav>
             <Nav.Link as={NavLink} to="/carrito" aria-label={`Carrito, ${cantidad} artículos`}>

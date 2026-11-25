@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import Productos from './pages/Productos';
 import Contacto from './pages/Contacto';
 import Carrito from './pages/Carrito';
+import AdminPerfumes from './pages/AdminPerfumes';
+import PerfumeForm from './pages/PerfumeForm';
 import { CartProvider } from './context/CartContext';
 
 function App() {
@@ -19,6 +21,10 @@ function App() {
           <Route path="/productos" element={<Productos />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/carrito" element={<Carrito />} />
+          {/* CRUD conectado al backend Spring Boot (Guía 3.2.2) */}
+          <Route path="/admin/perfumes" element={<AdminPerfumes />} />
+          <Route path="/admin/perfumes/nuevo" element={<PerfumeForm />} />
+          <Route path="/admin/perfumes/editar/:id" element={<PerfumeForm />} />
         </Routes>
         <Footer />
       </BrowserRouter>
