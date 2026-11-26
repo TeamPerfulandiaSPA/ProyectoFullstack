@@ -1,8 +1,9 @@
 package com.perfulandia.api.controller;
 
 import com.perfulandia.api.model.Perfume;
-import com.perfulandia.api.repository.PerfumeRepository;
+import com.perfulandia.api.service.PerfumeService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,22 +13,20 @@ import java.util.List;
 @RequestMapping("/api/perfumes")
 public class PerfumeController {
 
-    private final PerfumeRepository repository;
-
-    public PerfumeController(PerfumeRepository repository) {
-        this.repository = repository;
-    }
+    // El controller ya no usa el repository directo: pasa por el Service
+    @Autowired
+    private PerfumeService perfumeService;
 
     // READ - todos
     @GetMapping
     public List<Perfume> listar() {
-        return repository.findAll();
+        return perfumeService.getPerfumes();
     }
 
     // READ - por id
     @GetMapping("/{id}")
     public ResponseEntity<Perfume> obtener(@PathVariable Long id) {
-        return repository.findById(id)
+        return perfumeService.getPerfumeId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -35,33 +34,23 @@ public class PerfumeController {
     // CREATE
     @PostMapping
     public ResponseEntity<Perfume> crear(@Valid @RequestBody Perfume perfume) {
-        perfume.setId(null);
-        return ResponseEntity.status(201).body(repository.save(perfume));
+        return ResponseEntity.status(201).body(perfumeService.savePerfume(perfume));
     }
 
     // UPDATE
     @PutMapping("/{id}")
     public ResponseEntity<Perfume> actualizar(@PathVariable Long id, @Valid @RequestBody Perfume datos) {
-        return repository.findById(id)
-                .map(p -> {
-                    p.setNombre(datos.getNombre());
-                    p.setMarca(datos.getMarca());
-                    p.setPrecio(datos.getPrecio());
-                    p.setPrecioOriginal(datos.getPrecioOriginal());
-                    p.setImagen(datos.getImagen());
-                    p.setEnOferta(datos.getEnOferta());
-                    return ResponseEntity.ok(repository.save(p));
-                })
+        return perfumeService.updatePerfume(id, datos)
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-        if (!repository.existsById(id)) {
-            return ResponseEntity.notFound().build();
+        if (perfumeService.deletePerfume(id)) {
+            return ResponseEntity.noContent().build();
         }
-        repository.deleteById(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.notFound().build();
     }
 }
