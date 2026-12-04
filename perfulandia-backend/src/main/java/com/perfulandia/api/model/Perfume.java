@@ -1,10 +1,19 @@
 package com.perfulandia.api.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
+// Mismos campos que src/data/productos.js del frontend
 @Entity
 @Table(name = "perfumes")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Perfume {
 
     @Id
@@ -12,50 +21,25 @@ public class Perfume {
     private Long id;
 
     @NotBlank(message = "El nombre es obligatorio")
+    @Column(nullable = false, length = 150)
     private String nombre;
 
     @NotBlank(message = "La marca es obligatoria")
+    @Column(nullable = false, length = 80)
     private String marca;
 
     @NotNull(message = "El precio es obligatorio")
     @Min(value = 0, message = "El precio no puede ser negativo")
+    @Column(nullable = false)
     private Integer precio;
 
+    @Column(name = "precio_original")
     private Integer precioOriginal;   // solo si está en oferta
 
+    @Column(length = 255)
     private String imagen;            // ej: /img/producto1.png
 
+    @Column(name = "en_oferta", nullable = false)
+    @Builder.Default
     private Boolean enOferta = false;
-
-    public Perfume() {}
-
-    public Perfume(String nombre, String marca, Integer precio, Integer precioOriginal, String imagen, Boolean enOferta) {
-        this.nombre = nombre;
-        this.marca = marca;
-        this.precio = precio;
-        this.precioOriginal = precioOriginal;
-        this.imagen = imagen;
-        this.enOferta = enOferta;
-    }
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-
-    public String getMarca() { return marca; }
-    public void setMarca(String marca) { this.marca = marca; }
-
-    public Integer getPrecio() { return precio; }
-    public void setPrecio(Integer precio) { this.precio = precio; }
-
-    public Integer getPrecioOriginal() { return precioOriginal; }
-    public void setPrecioOriginal(Integer precioOriginal) { this.precioOriginal = precioOriginal; }
-
-    public String getImagen() { return imagen; }
-    public void setImagen(String imagen) { this.imagen = imagen; }
-
-    public Boolean getEnOferta() { return enOferta; }
-    public void setEnOferta(Boolean enOferta) { this.enOferta = enOferta; }
 }

@@ -32,7 +32,7 @@ export default function AdminPerfumes() {
         setMensaje(`"${nombre}" fue eliminado`);
         fetchPerfumes();
       })
-      .catch(() => setError('No se pudo eliminar el perfume'));
+      .catch((err) => setError(err.response?.data?.message || 'No se pudo eliminar el perfume'));
   };
 
   return (

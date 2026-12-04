@@ -54,6 +54,7 @@ export function ContactForm({ onSubmit }) {
         <input
           id="nombre"
           name="nombre"
+          autoComplete="name"
           type="text"
           className={errores.nombre ? 'input-error' : ''}
           value={valores.nombre}
@@ -68,6 +69,7 @@ export function ContactForm({ onSubmit }) {
         <input
           id="email"
           name="email"
+          autoComplete="email"
           type="email"
           className={errores.email ? 'input-error' : ''}
           value={valores.email}
@@ -97,6 +99,7 @@ export function ContactForm({ onSubmit }) {
         <input
           id="comuna"
           name="comuna"
+          autoComplete="address-level2"
           list="lista-comunas"
           value={valores.comuna}
           onChange={handleChange}

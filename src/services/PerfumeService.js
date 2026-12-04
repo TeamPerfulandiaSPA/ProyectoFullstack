@@ -1,27 +1,30 @@
-import axios from 'axios';
+import axiosClient from './axiosClient';
 
-export const BASE_URL = 'http://localhost:8080/api/perfumes';
+// Ruta relativa: la base (http://localhost:8080/api) está en axiosClient
+export const BASE_URL = '/perfumes';
 
 class PerfumeService {
   getAllPerfumes() {
-    return axios.get(BASE_URL);
+    return axiosClient.get(BASE_URL);
   }
 
   getPerfumeById(id) {
-    return axios.get(`${BASE_URL}/${id}`);
+    return axiosClient.get(`${BASE_URL}/${id}`);
   }
 
+  // POST, PUT y DELETE llevan el token (lo agrega el interceptor) y requieren rol ADMIN
   createPerfume(perfume) {
-    return axios.post(BASE_URL, perfume);
+    return axiosClient.post(BASE_URL, perfume);
   }
 
   updatePerfume(id, perfume) {
-    return axios.put(`${BASE_URL}/${id}`, perfume);
+    return axiosClient.put(`${BASE_URL}/${id}`, perfume);
   }
 
   deletePerfume(id) {
-    return axios.delete(`${BASE_URL}/${id}`);
+    return axiosClient.delete(`${BASE_URL}/${id}`);
   }
 }
 
-export default new PerfumeService();
+const perfumeService = new PerfumeService();
+export default perfumeService;

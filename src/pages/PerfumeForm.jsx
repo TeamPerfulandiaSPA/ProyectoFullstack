@@ -3,6 +3,8 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Form, Button, Row, Col, Alert, Card } from 'react-bootstrap';
 import PerfumeService from '../services/PerfumeService';
 
+const MARCAS = ['Lancôme', 'Dior', 'Xerjoff', 'Ariana Grande', 'Giorgio Armani', 'Creed', 'Carolina Herrera'];
+
 const perfumeVacio = {
   nombre: '',
   marca: '',
@@ -60,7 +62,7 @@ export default function PerfumeForm() {
 
     peticion
       .then(() => navigate('/admin/perfumes'))
-      .catch(() => setErrorServidor('No se pudo guardar el perfume'));
+      .catch((err) => setErrorServidor(err.response?.data?.message || 'No se pudo guardar el perfume'));
   };
 
   return (
@@ -76,14 +78,18 @@ export default function PerfumeForm() {
               <Form onSubmit={saveOrUpdatePerfume} noValidate>
                 <Form.Group className="mb-3" controlId="nombre">
                   <Form.Label>Nombre</Form.Label>
-                  <Form.Control name="nombre" value={perfume.nombre} onChange={handleChange} isInvalid={!!errores.nombre} />
+                  <Form.Control name="nombre" autoComplete="off" placeholder="Ej: Dior Sauvage EDP 100 ml" value={perfume.nombre} onChange={handleChange} isInvalid={!!errores.nombre} />
                   <Form.Control.Feedback type="invalid">{errores.nombre}</Form.Control.Feedback>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="marca">
                   <Form.Label>Marca</Form.Label>
-                  <Form.Control name="marca" value={perfume.marca} onChange={handleChange} isInvalid={!!errores.marca} />
+                  <Form.Control name="marca" autoComplete="off" list="lista-marcas" placeholder="Ej: Dior" value={perfume.marca} onChange={handleChange} isInvalid={!!errores.marca} />
                   <Form.Control.Feedback type="invalid">{errores.marca}</Form.Control.Feedback>
+                  {/* Sugerencias para el campo marca */}
+                  <datalist id="lista-marcas">
+                    {MARCAS.map((m) => <option key={m} value={m} />)}
+                  </datalist>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="enOferta">
@@ -94,7 +100,7 @@ export default function PerfumeForm() {
                   <Col xs={12} sm={6}>
                     <Form.Group className="mb-3" controlId="precio">
                       <Form.Label>Precio (CLP)</Form.Label>
-                      <Form.Control type="number" name="precio" value={perfume.precio} onChange={handleChange} isInvalid={!!errores.precio} />
+                      <Form.Control type="number" name="precio" min="0" autoComplete="off" placeholder="Ej: 89990" value={perfume.precio} onChange={handleChange} isInvalid={!!errores.precio} />
                       <Form.Control.Feedback type="invalid">{errores.precio}</Form.Control.Feedback>
                     </Form.Group>
                   </Col>
@@ -105,6 +111,9 @@ export default function PerfumeForm() {
                         <Form.Control
                           type="number"
                           name="precioOriginal"
+                          min="0"
+                          autoComplete="off"
+                          placeholder="Precio antes de la oferta"
                           value={perfume.precioOriginal}
                           onChange={handleChange}
                           isInvalid={!!errores.precioOriginal}
@@ -117,7 +126,7 @@ export default function PerfumeForm() {
 
                 <Form.Group className="mb-3" controlId="imagen">
                   <Form.Label>Imagen (ej: /img/producto1.png)</Form.Label>
-                  <Form.Control name="imagen" value={perfume.imagen || ''} onChange={handleChange} />
+                  <Form.Control name="imagen" autoComplete="off" placeholder="/img/producto1.png" value={perfume.imagen || ''} onChange={handleChange} />
                 </Form.Group>
 
                 <div className="d-flex gap-2">
